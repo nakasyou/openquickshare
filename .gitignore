@@ -12,6 +12,15 @@ gui/.mooncakes/
 gui/target/
 gui/skia-helper/
 
+# Python
+.venv/
+dist/
+build/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
 # Secrets, logs, temporary artifacts
 .env
 .env.*
