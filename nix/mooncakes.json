@@ -1,0 +1,170 @@
+{
+  "cli": [
+    {
+      "name": "PaiGack/moonbitqrcode",
+      "version": "0.1.0",
+      "hash": "sha256-ftLN3TOtE5u2TkGMHKhKq440bsIL0u8k/VTnsqVJa/s=",
+      "created_at": "2026-06-07T10:39:13.281259+00:00"
+    },
+    {
+      "name": "cc06b/mooncry",
+      "version": "0.95.0",
+      "hash": "sha256-YbnunPiqS64fmfArXzVmeipF/XCNXCjuaZEJZrewlNc=",
+      "created_at": "2026-09-20T10:54:43.609452+00:00"
+    },
+    {
+      "name": "conglinyizhi/moondbus",
+      "version": "0.1.6",
+      "hash": "sha256-s6j95LK3PF/iVQrdXFnahJZMC/oHz/deXcdYqlXtmRQ=",
+      "created_at": "2026-11-20T10:39:03.701987+00:00"
+    },
+    {
+      "name": "moonbitlang/async",
+      "version": "0.22.11",
+      "hash": "sha256-cPxnAAsrT/qZ8jHNiAaeihgeDUoPH8FIVjg/HBjQ9yk=",
+      "created_at": "2026-11-27T07:23:06.547010+00:00"
+    },
+    {
+      "name": "moonbitstack/moonbase",
+      "version": "0.4.0",
+      "hash": "sha256-10ce6URy1zb3BIqN65za8De1m47FN2ab1+TpwrXbGBE=",
+      "created_at": "2026-09-20T10:04:48.340661+00:00"
+    },
+    {
+      "name": "moonbitstack/mooncrypt",
+      "version": "0.4.0",
+      "hash": "sha256-fHUXuz6jmCWH3seaAr3eC1iy3kjMq3CoeAMvdlQ4nVE=",
+      "deps": {
+        "moonbitstack/moonbase": "0.4.0",
+        "moonbitstack/moondate": "0.1.0"
+      },
+      "created_at": "2026-10-23T11:53:07.438380+00:00"
+    },
+    {
+      "name": "moonbitstack/moondate",
+      "version": "0.1.0",
+      "hash": "sha256-brJw+GbxdmjTSUoyHQSBEuWmAgj8kt8L+Gors9nFZdU=",
+      "created_at": "2026-09-22T11:46:31.453996+00:00"
+    },
+    {
+      "name": "moonbitstack/moonseed",
+      "version": "0.1.0",
+      "hash": "sha256-3BE8De806eLKDdpNWzyOdQqo2V168Zyi3dFFE4Y5SUc=",
+      "created_at": "2026-10-31T17:57:52.634434+00:00"
+    }
+  ],
+  "gui": [
+    {
+      "name": "Milky2018/css",
+      "version": "0.6.0",
+      "hash": "sha256-EVdjTDHQyZydEewZ1IhKpZVQjCsr9MPDwG7ge4BuPpI=",
+      "created_at": "2026-10-13T03:57:43.094453+00:00"
+    },
+    {
+      "name": "Milky2018/moon_accesskit",
+      "version": "0.4.2",
+      "hash": "sha256-XS2iUCfWuBhDeLEzrn9QYYxJYBDchrKMc1kbwdTdKxM=",
+      "deps": {
+        "moonbitlang/x": "0.5.5"
+      },
+      "created_at": "2026-10-13T04:10:29.601863+00:00"
+    },
+    {
+      "name": "Milky2018/moon_zeno",
+      "version": "0.1.5",
+      "hash": "sha256-oqx4uJHARpykBBDxyTnwWzbZbSUCSwAMtCJQ279H0eY=",
+      "created_at": "2026-10-13T04:10:50.758169+00:00"
+    },
+    {
+      "name": "Milky2018/svg",
+      "version": "0.6.0",
+      "hash": "sha256-cIPxBJH0QTc0saCjmefW0sea4ZBbzAgoeKnIymeLo3M=",
+      "deps": {
+        "Milky2018/css": "0.6.0",
+        "Milky2018/xml": "0.6.0"
+      },
+      "created_at": "2026-10-13T03:57:49.335418+00:00"
+    },
+    {
+      "name": "Milky2018/xml",
+      "version": "0.6.0",
+      "hash": "sha256-PljGZ4EEkRmvIHLfXUDfL9qTYdeJxxp2SPJFdvJ6jIA=",
+      "created_at": "2026-10-10T03:46:42.929449+00:00"
+    },
+    {
+      "name": "PaiGack/moonbitqrcode",
+      "version": "0.1.0",
+      "hash": "sha256-ftLN3TOtE5u2TkGMHKhKq440bsIL0u8k/VTnsqVJa/s=",
+      "created_at": "2026-06-07T10:39:13.281259+00:00"
+    },
+    {
+      "name": "moonbitlang/async",
+      "version": "0.22.5",
+      "hash": "sha256-FCd2s/rDhbjul+YvsyE7AqgFla4aSoDt5kGfRS6rAcI=",
+      "created_at": "2026-10-14T07:52:30.815742+00:00"
+    },
+    {
+      "name": "moonbitlang/x",
+      "version": "0.5.6",
+      "hash": "sha256-duFGBN6/JkoHt4i+lq6D95fMISMOVqxcncgZpYd6xyU=",
+      "created_at": "2026-10-20T02:22:42.224597+00:00",
+      "olderVersions": [
+        {
+          "version": "0.5.5",
+          "created_at": "2026-09-11T07:30:15.145003+00:00",
+          "checksum": "eb7ddddea2c871ac823d210c4a9fdf5efc75d2c1fe9965292760669f15041dc4"
+        }
+      ]
+    },
+    {
+      "name": "wzzc-dev/moui",
+      "version": "0.7.2",
+      "hash": "sha256-mqv9sbCGVpKJ/LIGFEvlXZiTvyeZHC5dTKo+CIqUJ8w=",
+      "deps": {
+        "Milky2018/svg": "0.6.0",
+        "moonbitlang/x": "0.5.6",
+        "wzzc-dev/window": "0.5.4-0.2.13",
+        "moonbitlang/async": "0.22.5",
+        "Milky2018/moon_zeno": "0.1.5",
+        "Milky2018/moon_accesskit": "0.4.2"
+      },
+      "created_at": "2026-11-21T13:13:08.495209+00:00"
+    },
+    {
+      "name": "wzzc-dev/moui_skia",
+      "version": "0.7.2",
+      "hash": "sha256-onZdtgYAxJOplcvjoFnMBQRSRTjBpWKFxbSktDJGBLk=",
+      "deps": {
+        "wzzc-dev/window": "0.5.4-0.2.13",
+        "wzzc-dev/windowing": "0.1.2"
+      },
+      "created_at": "2026-11-21T13:13:38.556788+00:00"
+    },
+    {
+      "name": "wzzc-dev/moui_skia_renderer",
+      "version": "0.7.2",
+      "hash": "sha256-HbCNk2Q+eAv6cib0cehX2WOKzaw8ArDP2TqJN6obcus=",
+      "deps": {
+        "moonbitlang/x": "0.5.6",
+        "wzzc-dev/moui": "0.7.2",
+        "wzzc-dev/moui_skia": "0.7.2"
+      },
+      "created_at": "2026-11-21T13:14:53.274617+00:00"
+    },
+    {
+      "name": "wzzc-dev/window",
+      "version": "0.5.4-0.2.13",
+      "hash": "sha256-iKvXpe0veRTMpDM3Hbt5gdLBHqFT/OYDFLJRLvNws7s=",
+      "deps": {
+        "wzzc-dev/windowing": "0.1.2"
+      },
+      "created_at": "2026-11-21T00:02:06.894690+00:00"
+    },
+    {
+      "name": "wzzc-dev/windowing",
+      "version": "0.1.2",
+      "hash": "sha256-Els6IbkYpHT1lRKdHLY037cErSZFIm0ggsVjORC+UVo=",
+      "created_at": "2026-10-28T13:50:49.393697+00:00"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "nodes": {
+    "moonbit": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795859867,
+        "narHash": "sha256-zyelNWO9jxoXKYZRY4Y/TQp5DmtTg+RTk0KMa15LJNQ=",
+        "owner": "moonbit-community",
+        "repo": "moonbit-overlay",
+        "rev": "8f6d79252edab4de29746dd35201267904d99f19",
+        "type": "github"
+      },
+      "original": {
+        "owner": "moonbit-community",
+        "repo": "moonbit-overlay",
+        "rev": "8f6d79252edab4de29746dd35201267904d99f19",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1792502884,
+        "narHash": "sha256-IoNisKcGbUjdd45qCqywGMCYmZ5EnkxezvLII0FWwNA=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "02c087f3fe673c9e317f206a627cb6b910336dbe",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "02c087f3fe673c9e317f206a627cb6b910336dbe",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "moonbit": "moonbit",
+        "nixpkgs": "nixpkgs"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

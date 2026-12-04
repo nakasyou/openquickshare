@@ -6,6 +6,29 @@ MoonBit 実装は、既知の LAN アドレスに対する手動承認付きフ�
 
 LAN 送信は Pixel 9a で、Python 版との LAN 送受信はローカルでファイル内容の一致を確認しています。LAN の自動検出・広告は IPv4 と Linux の Avahi 検索を使用します。QR 送信は LAN と BLE に対応しています。QR 認証を用いた BLE 送信と通常の BLE 送信を Pixel 9a で確認しました。同一アカウントへの BLE 送信では 2 ファイルの自動受信と内容の一致も確認しました。統合コマンドの通常の `send-ble` が登録済み証明書を自動選択することも Pixel で確認済みです。既存の PC 証明書を用いた同一アカウント自動共有は BLE 送信と LAN 送受信に対応しています。LAN では Python 版との相互認証・自動受信と、偽の署名を持つ相手の拒否を確認しました。PC 証明書の新規生成・再公開・期限更新を実装しています。更新途中に中断して保留中の証明書が期限切れになった場合も、同じ端末 ID で再生成して再開します。実アカウントで新しい証明書の生成・公開と既存証明書の再公開を確認し、新しい証明書で Pixel への BLE 自動共有も検証済みです。BLE 受信も実装しており、通常の手動承認による Pixel からの受信とファイル内容の一致を確認しました。同一アカウントの BLE 自動受信は Pixel 9a からの複数ファイルとテキストで確認済みです。クラウド送受信は Google サーバーと Python 版を使い、複数ファイルの内容一致を確認しました。Google サーバーが空ファイルを含む共有を拒否したため、クラウド送信では空ファイルを受け付けません。Google 認証、アカウント情報取得と公開証明書の同期は実アカウントで確認しました。Pixel から MoonBit への LAN 自動受信はファイルとテキストで確認済みです。自動で広告先を選ぶ場合は `ip` コマンドと物理 IPv4 インターフェースが必要です。`--advertise-ip` で広告する IPv4 アドレスを明示できます。Android 標準アプリによるクラウドリンク受信は未確認です。近距離の Pixel への送受信には LAN または BLE を使ってください。
 
+## Nix で実行・インストール
+
+Flakes が有効な Nix と x86_64 Linux が必要です。GUI を直接起動するには以下を実行します。
+
+```sh
+nix run github:nakasyou/openquickshare
+nix run github:nakasyou/openquickshare -- --help
+```
+
+プロファイルにインストールすると、端末から `openquickshare` コマンドを使えます。
+
+```sh
+nix profile add github:nakasyou/openquickshare
+openquickshare
+openquickshare --help
+```
+
+古い Nix で `nix profile add` が使えない場合は、`nix profile install github:nakasyou/openquickshare` を使います。
+
+リポジトリのチェックアウトから試す場合は `nix run .` を使います。LAN の端末検出には Avahi、Bluetooth には BlueZ のシステムサービスが必要です。
+
+## ソースからビルドして実行
+
 ビルド後は、`scripts/openquickshare` から各コマンドを起動できます。引数なしまたは `gui` で GUI を起動します。通常の近距離送受信は、登録済み証明書があれば自動共有を試み、なければ PIN による手動承認を使います。`self-` 付きコマンドは登録済み証明書を必須とします。明示的に手動承認だけを使うには `OQS_MANUAL=1` を指定します。
 
 ```sh

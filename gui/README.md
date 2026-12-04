@@ -2,6 +2,8 @@
 
 MoUI を使った Linux デスクトップアプリです。MoonBit 版 CLI と連携して、LAN・Bluetooth・近距離 QR・リンク共有、Google アカウント操作を行います。
 
+Nix から GUI を起動・インストールする手順は [ルートの README](../README.md#nix-で実行インストール) を参照してください。開発用に直接ビルドする場合は以下を実行します。
+
 ```sh
 ./scripts/build
 ./scripts/run
