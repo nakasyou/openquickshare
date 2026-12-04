@@ -1,22 +1,16 @@
 # Reverse-engineering / proprietary APKs and workspaces
 workspaces/
 
-# Python
-.venv/
-dist/
-build/
-*.egg-info/
-__pycache__/
-*.py[cod]
-.pytest_cache/
-
 # MoonBit & GUI build outputs
-moonbit/_build/
-moonbit/.mooncakes/
-moonbit/gui/_build/
-moonbit/gui/.mooncakes/
-moonbit/gui/target/
-moonbit/gui/skia-helper/
+_build/
+.mooncakes/
+target/
+.DS_Store
+.moonagent/
+gui/_build/
+gui/.mooncakes/
+gui/target/
+gui/skia-helper/
 
 # Secrets, logs, temporary artifacts
 .env

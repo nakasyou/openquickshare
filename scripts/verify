@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+cd "$root_dir"
+# The interoperability fixtures used the Windows client's existing keyring entries.
+unset OQS_CLIENT_ID OQS_CLIENT_SECRET OQS_WINDOWS_EXE OQS_MANUAL OQS_LISTEN
+scripts/run-native moon build --target native
+scripts/run-native moon test --target native
+printf '\nAll requested checks passed.\n'
