@@ -1,0 +1,9 @@
+import {
+  "moonbitlang/async",
+  "moonbitlang/core/argparse",
+  "nakasyou/openquickshare/google",
+}
+
+supported_targets = "+native"
+
+pkgtype(kind: "executable")

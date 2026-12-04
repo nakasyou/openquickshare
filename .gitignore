@@ -1,0 +1,28 @@
+# Reverse-engineering / proprietary APKs and workspaces
+workspaces/
+
+# Python
+.venv/
+dist/
+build/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# MoonBit & GUI build outputs
+moonbit/_build/
+moonbit/.mooncakes/
+moonbit/gui/_build/
+moonbit/gui/.mooncakes/
+moonbit/gui/target/
+moonbit/gui/skia-helper/
+
+# Secrets, logs, temporary artifacts
+.env
+.env.*
+*.log
+*.apk
+*.dex
+*.pem
+*.key

@@ -1,0 +1,20 @@
+import {
+  "moonbitlang/async",
+  "moonbitlang/async/http",
+  "moonbitlang/async/socket",
+  "moonbitlang/async/fs",
+  "moonbitlang/async/process",
+  "moonbitlang/core/json",
+  "moonbitlang/core/string",
+  "moonbitlang/core/env",
+  "moonbitstack/moonbase/base64",
+  "moonbitstack/moonseed" @seed,
+  "moonbitstack/moonseed/system" @random,
+  "moonbitlang/core/encoding/utf8",
+  "conglinyizhi/moondbus/src" @dbus,
+  "nakasyou/openquickshare/bluez",
+  "nakasyou/openquickshare/lan",
+  "nakasyou/openquickshare" @core,
+}
+
+supported_targets = "+native"

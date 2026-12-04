@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+binary="$here/_build/native/debug/build/desktop/desktop.exe"
+if [[ ! -x "$binary" ]]; then "$here/scripts/build"; fi
+export OQS_GUI_PICKER="$here/scripts/pick-files"
+export OQS_GUI_CLI="$here/../scripts/openquickshare"
+exec "$binary"

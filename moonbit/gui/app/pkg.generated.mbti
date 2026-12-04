@@ -1,0 +1,115 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "nakasyou/openquickshare_gui/app"
+
+import {
+  "wzzc-dev/moui/core",
+  "wzzc-dev/moui/services",
+}
+
+// Values
+pub let initial_height : Double
+
+pub let initial_width : Double
+
+pub fn program(@services.AppEnvironment, resize? : @core.Subscription[Msg]) -> @core.Program[Model, Msg]
+
+// Errors
+
+// Types and methods
+pub struct Job {
+  operation : String
+  handle : Int32
+  files : Array[String]
+  pending : Bytes
+  status : String
+  pin : String
+  approval : Bool
+  progress : Int32?
+  filename : String
+  error : String
+  stopping : Bool
+}
+
+pub struct Model {
+  tab : Tab
+  dark : Bool
+  picker : String
+  files : Array[String]
+  file_path : String
+  peer : String
+  destination : String
+  link : String
+  cli : String
+  jobs : Array[Job]
+  log : Array[String]
+  logs_open : Bool
+  notice : String
+  scroll : @core.Point
+  window_width : Double
+  window_height : Double
+  peers : Array[Peer]
+  peer_page : Int32
+  queued : QueuedSend?
+  cloud_link : String
+  signed_in : Bool
+  device_registered : Bool
+  certificates_synced : Bool
+  account_status : String
+  account_id : String
+  capabilities : String
+  qr_link : String
+}
+
+pub(all) enum Msg {
+  SelectTab(Tab)
+  ToggleTheme
+  ChooseFile
+  FilesDropped(Array[String])
+  RemoveFile(Int32)
+  ClearFiles
+  FilePathChanged(String)
+  AddFilePath
+  PeerChanged(String)
+  DestinationChanged(String)
+  LinkChanged(String)
+  SelectPeer(String)
+  PrevPeers
+  NextPeers
+  Run(String)
+  ToggleLogs
+  CopyLink
+  LinkCopied(Bool)
+  Scroll(@core.Point)
+  Resized(Double, Double)
+  Tick
+  Answer(Int32, Bool)
+  Stop(Int32)
+  CancelQueued
+}
+
+pub struct Peer {
+  id : String
+  name : String
+  own_candidate : Bool
+  scan_group : String
+  lan_id : String
+  ble_id : String
+}
+
+pub struct QueuedSend {
+  operation : String
+  packed : Bytes
+  files : Array[String]
+}
+
+#derive(Eq)
+pub(all) enum Tab {
+  Send
+  Receive
+  Cloud
+  Account
+}
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,10 @@
+import {
+  "moonbitstack/mooncrypt/sign/ecdsa",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/string",
+  "moonbitstack/moonbase/base64",
+  "cc06b/mooncry/lib" @crypto,
+  "moonbitstack/mooncrypt/kex/ecdh",
+  "moonbitstack/moonseed/system" @random,
+  "moonbitstack/moonseed" @seed,
+}

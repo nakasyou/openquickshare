@@ -1,0 +1,19 @@
+import {
+  "moonbitlang/async",
+  "moonbitlang/async/socket",
+  "moonbitlang/async/fs",
+  "moonbitlang/async/stdio",
+  "moonbitlang/core/argparse",
+  "moonbitlang/core/env",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitstack/moonseed" @seed,
+  "moonbitstack/moonseed/system" @random,
+  "PaiGack/moonbitqrcode/src/lib" @qrc,
+  "nakasyou/openquickshare" @core,
+  "nakasyou/openquickshare/lan",
+  "nakasyou/openquickshare/bluez",
+}
+
+supported_targets = "+native"
+
+pkgtype(kind: "executable")

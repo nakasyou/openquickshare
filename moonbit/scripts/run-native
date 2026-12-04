@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+if [[ $# -lt 1 ]]; then
+  printf 'Usage: %s <executable> [arguments...]\n' "$0" >&2
+  exit 2
+fi
+# NixOS does not expose shared libraries in a conventional system directory.
+# The MoonBit TLS backend loads libssl dynamically, so include a locally
+# installed OpenSSL output if it is not already on the library search path.
+if [[ -d /nix/store ]]; then
+  for oqs_ssl in /nix/store/*-openssl-*/lib/libssl.so.3; do
+    if [[ -f "$oqs_ssl" ]]; then
+      export LD_LIBRARY_PATH="$(dirname "$oqs_ssl")${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+      break
+    fi
+  done
+fi
+exec "$@"

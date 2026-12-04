@@ -1,0 +1,18 @@
+import {
+  "moonbitlang/async",
+  "moonbitlang/async/aqueue",
+  "moonbitlang/async/process",
+  "moonbitlang/core/string",
+  "moonbitlang/core/json",
+  "moonbitlang/core/env",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/async/socket",
+  "moonbitlang/async/fs",
+  "moonbitstack/moonseed" @seed,
+  "moonbitstack/moonseed/system" @random,
+  "nakasyou/openquickshare" @core,
+}
+
+options(
+  "native-stub": [ "mdns_native.c", "secret_native.c" ],
+)

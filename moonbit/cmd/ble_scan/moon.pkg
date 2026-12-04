@@ -1,0 +1,12 @@
+import {
+  "moonbitlang/async",
+  "moonbitlang/core/argparse",
+  "moonbitlang/core/env",
+  "nakasyou/openquickshare/google" @gapi,
+  "nakasyou/openquickshare" @core,
+  "nakasyou/openquickshare/bluez",
+}
+
+supported_targets = "+native"
+
+pkgtype(kind: "executable")

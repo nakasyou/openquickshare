@@ -1,0 +1,8 @@
+import {
+  "moonbitlang/async",
+  "nakasyou/openquickshare/bluez",
+}
+
+supported_targets = "+native"
+
+pkgtype(kind: "executable")

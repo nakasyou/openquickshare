@@ -1,0 +1,18 @@
+import {
+  "moonbitlang/core/env",
+  "moonbitlang/core/string",
+  "moonbitlang/core/encoding/utf8",
+  "wzzc-dev/moui/views",
+  "wzzc-dev/moui/views/style",
+  "wzzc-dev/moui",
+  "wzzc-dev/moui/core",
+  "PaiGack/moonbitqrcode/src/lib" @qrc,
+  "wzzc-dev/moui/services",
+}
+
+supported_targets = "native"
+
+options(
+  "native-stub": [ "process.c" ],
+  link: { "native": { "cc-link-flags": "-lutil" } },
+)

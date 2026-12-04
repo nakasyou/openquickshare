@@ -1,0 +1,16 @@
+import {
+  "moonbitlang/async",
+  "moonbitlang/async/aqueue",
+  "moonbitlang/async/raw_fd",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/env",
+  "conglinyizhi/moondbus/src" @dbus,
+  "nakasyou/openquickshare" @core,
+  "nakasyou/openquickshare/lan",
+}
+
+options(
+  "native-stub": [ "system_socket.c" ],
+)
+
+supported_targets = "+native"

@@ -1,0 +1,184 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "nakasyou/openquickshare/lan"
+
+import {
+  "moonbitlang/async",
+  "moonbitlang/async/aqueue",
+  "moonbitlang/async/fs",
+  "moonbitlang/async/socket",
+  "moonbitlang/core/debug",
+  "nakasyou/openquickshare",
+}
+
+// Values
+pub async fn advertise_mdns(String, Int32, String, @openquickshare.LanAdvertisement) -> Unit
+
+pub async fn available_direct_wifi_interface() -> String?
+
+pub async fn await_file_receipts(&FrameStream, @openquickshare.DeviceChannel, Array[UInt64]) -> Unit
+
+pub async fn connect_initiator(&FrameStream, Bytes) -> Exchange
+
+pub async fn connect_responder(&FrameStream) -> (Bytes, Exchange)
+
+pub async fn exchange_initiator(&FrameStream) -> Exchange
+
+pub async fn exchange_responder(&FrameStream) -> Exchange
+
+pub fn find_unique_endpoint(Array[LanPeer], String) -> Result[LanPeer, String]
+
+pub async fn find_wifi_direct_peer(String, timeout_ms? : Int32) -> WifiDirectPeer?
+
+pub async fn join_direct_wifi(@openquickshare.DirectUpgradePath) -> DirectWifiConnection?
+
+pub let max_frame_size : Int32
+
+pub async fn negotiate_manual_initiator(&FrameStream, Exchange) -> Int32
+
+pub async fn negotiate_manual_responder(&FrameStream, Exchange) -> Int32
+
+pub async fn negotiate_qr_initiator(&FrameStream, Exchange, @openquickshare.QrIdentity) -> Unit
+
+pub fn parse_avahi_peer(String) -> LanPeer?
+
+pub async fn physical_ipv4_addresses() -> Array[String]
+
+pub async fn read_frame(&FrameStream) -> Bytes
+
+pub async fn read_secure(&FrameStream, @openquickshare.DeviceChannel) -> Bytes
+
+pub async fn read_secure_direct(&FrameStream, @openquickshare.DeviceChannel) -> Bytes
+
+pub async fn receive_file_data(&FrameStream, @openquickshare.DeviceChannel, Array[IncomingFile], on_progress? : () -> Unit) -> Unit
+
+pub async fn receive_introduction(&FrameStream, @openquickshare.DeviceChannel) -> Bytes?
+
+pub async fn receive_share(&FrameStream, @openquickshare.DeviceChannel) -> Bytes
+
+pub async fn resolve_lan_endpoint(String, log? : (String) -> Unit) -> LanPeer
+
+pub async fn scan_lan(log? : (String) -> Unit) -> Array[LanPeer]
+
+pub fn select_wifi_direct_peer(Array[(String, String)], String) -> Result[String?, String]
+
+pub async fn send_file_data(&FrameStream, @openquickshare.DeviceChannel, @fs.File, UInt64, UInt64, chunk_size? : Int32, chunk_size_provider? : () -> Int32, on_progress? : (UInt64) -> Unit) -> Unit
+
+pub async fn send_share(&FrameStream, @openquickshare.DeviceChannel, Bytes) -> Unit
+
+pub async fn wifi_direct_supports_fixed_pin() -> Bool
+
+pub async fn write_frame(&FrameStream, Bytes) -> Unit
+
+pub async fn write_secure(&FrameStream, @openquickshare.DeviceChannel, Bytes) -> Unit
+
+pub async fn write_secure_direct(&FrameStream, @openquickshare.DeviceChannel, Bytes) -> Unit
+
+// Errors
+pub suberror ReceiptFailure {
+  ReceiptFailure(String)
+}
+
+pub suberror TransportError {
+  TransportError(String)
+}
+
+// Types and methods
+pub struct DirectWifiConnection {
+  profile : String
+  device : String
+}
+pub async fn DirectWifiConnection::close(Self) -> Unit
+pub async fn DirectWifiConnection::routes_to(Self, String) -> Bool
+
+pub struct Exchange {
+  channel : @openquickshare.DeviceChannel
+  auth_secret : Bytes
+}
+pub fn Exchange::auth_secret(Self) -> Bytes
+pub fn Exchange::channel(Self) -> @openquickshare.DeviceChannel
+
+pub struct IncomingFile {
+  id : UInt64
+  size : UInt64
+  kind : Int32
+  file : @fs.File
+  mut offset : UInt64
+  mut complete : Bool
+}
+pub fn IncomingFile::new(UInt64, UInt64, @fs.File) -> Result[Self, String]
+pub fn IncomingFile::new_text(UInt64, UInt64, @fs.File) -> Result[Self, String]
+
+pub(all) struct LanPeer {
+  endpoint : String
+  name : String
+  address : String
+  port : Int32
+  endpoint_info : Bytes
+  interface_name : String
+}
+
+pub struct ReceiveProgress {
+  total : UInt64
+  count : Int32
+  mut last_time : UInt64
+}
+pub fn ReceiveProgress::new(Array[UInt64]) -> Self raise
+pub fn ReceiveProgress::update(Self, Array[IncomingFile]) -> Unit
+
+pub struct SendProgress {
+  total : UInt64
+  count : Int32
+  mut completed : UInt64
+  mut index : Int32
+  mut last_time : UInt64
+  mut finished_count : Int32
+}
+pub fn SendProgress::finish_file(Self, UInt64) -> Unit
+pub fn SendProgress::new(Array[UInt64]) -> Self raise
+pub fn SendProgress::start_file(Self) -> Unit
+pub fn SendProgress::update(Self, UInt64) -> Unit
+
+pub struct UpgradeStream {
+  prior : &FrameStream
+  channel : @openquickshare.DeviceChannel
+  local_endpoint : Bytes
+  remote_endpoint : Bytes
+  queue : @aqueue.Queue[Bytes]
+  incoming : @aqueue.Queue[@socket.Tcp]
+  send_lock : @async.Mutex
+  mut tcp : @socket.Tcp?
+  mut direct_plaintext : Bool
+  mut offering : Bool
+  mut direct_pending : Bool
+  mut direct_connecting : Bool
+  mut pending_lan : Bool
+  mut offer_started : Bool
+  allow_offer : Bool
+  mut failed : Bool
+}
+pub fn UpgradeStream::close(Self) -> Unit
+pub async fn UpgradeStream::direct_request_timeout(Self, timeout_ms? : Int32) -> Unit
+pub fn UpgradeStream::new(&FrameStream, @openquickshare.DeviceChannel, Bytes, Bytes, allow_offer? : Bool) -> Self
+pub async fn UpgradeStream::offer_lan(Self) -> Unit
+pub async fn UpgradeStream::request_direct(Self) -> Unit
+pub async fn UpgradeStream::run(Self) -> Unit
+pub fn UpgradeStream::upgraded(Self) -> Bool
+pub impl FrameStream for UpgradeStream
+
+#derive(Eq, @debug.Debug)
+pub(all) struct WifiDirectPeer {
+  device : String
+  path : String
+  address : String
+}
+
+// Type aliases
+
+// Traits
+pub(open) trait FrameStream {
+  async fn recv_frame(Self) -> Bytes
+  async fn send_frame(Self, Bytes) -> Unit
+  async fn recv_secure(Self, @openquickshare.DeviceChannel) -> Bytes
+  async fn send_secure(Self, @openquickshare.DeviceChannel, Bytes) -> Unit
+}
+pub impl FrameStream for @socket.Tcp

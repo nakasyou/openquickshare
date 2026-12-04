@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# Keep the chooser in a separate process so the MoUI window remains responsive.
+if command -v zenity >/dev/null 2>&1; then
+  exec zenity --file-selection --multiple --separator=$'\n' --title='Choose files' 2>/dev/null
+elif command -v kdialog >/dev/null 2>&1; then
+  exec kdialog --getopenfilename --multiple --separate-output 2>/dev/null
+else
+  exec nix shell nixpkgs#zenity --command zenity --file-selection --multiple --separator=$'\n' --title='Choose files' 2>/dev/null
+fi

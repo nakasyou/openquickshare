@@ -1,0 +1,122 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "nakasyou/openquickshare/bluez"
+
+import {
+  "moonbitlang/async",
+  "moonbitlang/async/aqueue",
+  "moonbitlang/async/raw_fd",
+  "nakasyou/openquickshare",
+  "nakasyou/openquickshare/lan",
+}
+
+// Values
+pub fn decode_values(Bytes, String) -> Result[Array[Value], String]
+
+pub fn find_adapter(Bytes) -> Result[String, String]
+
+pub fn parse_gatt_paths(Bytes, String) -> Result[GattPaths?, String]
+
+pub fn parse_managed_peers(Bytes) -> Result[Array[BlePeer], String]
+
+pub async fn scan_ble(Int32, log? : (String) -> Unit, on_peer? : (BlePeer) -> Unit, stop_when? : (BlePeer) -> Bool) -> Array[BlePeer]
+
+// Errors
+pub suberror BusError {
+  BusError(String)
+}
+
+// Types and methods
+pub(all) struct BlePeer {
+  path : String
+  address : String
+  name : String
+  rssi : Int32?
+  service_data : Bytes
+  endpoint_info : Bytes
+}
+
+pub struct BleStream {
+  gatt : Gatt
+  weave : @openquickshare.Weave
+  write_lock : @async.Mutex
+}
+pub async fn BleStream::close(Self) -> Unit
+pub async fn BleStream::open(Gatt) -> Self
+pub async fn BleStream::read_frame(Self) -> Bytes
+pub async fn BleStream::recv_frame(Self) -> Bytes
+pub async fn BleStream::send_frame(Self, Bytes) -> Unit
+pub async fn BleStream::write_frame(Self, Bytes) -> Unit
+pub impl @lan.FrameStream for BleStream
+
+pub struct Gatt {
+  bus : SystemBus
+  signals : SystemBus
+  device_path : String
+  paths : GattPaths
+}
+pub async fn Gatt::close(Self) -> Unit
+pub async fn Gatt::connect(BlePeer) -> Self
+pub async fn Gatt::discover_and_connect(String, log? : (String) -> Unit) -> (Self, BlePeer)
+pub fn Gatt::max_packet_size(Self) -> Int32
+pub async fn Gatt::read(Self) -> Bytes
+pub async fn Gatt::write(Self, Bytes) -> Unit
+
+pub(all) struct GattPaths {
+  write_path : String
+  indicate_path : String
+  mtu : Int32
+}
+
+pub struct PeerPackets {
+  queue : @aqueue.Queue[(Bytes, Int32)]
+  mut active : Bool
+}
+
+pub struct Peripheral {
+  bus : SystemBus
+  packets : PeerPackets
+  advertisement : Bytes
+  bluez_owner : String
+  mut notifying : Bool
+}
+pub fn Peripheral::close(Self) -> Unit
+pub async fn Peripheral::read(Self) -> Bytes
+pub async fn Peripheral::serve(Self) -> Unit
+pub async fn Peripheral::start(Bytes) -> Self
+pub async fn Peripheral::write(Self, Bytes) -> Unit
+
+pub struct PeripheralStream {
+  peripheral : Peripheral
+  weave : @openquickshare.Weave
+  write_lock : @async.Mutex
+}
+pub async fn PeripheralStream::accept(Peripheral) -> Self
+pub async fn PeripheralStream::recv_frame(Self) -> Bytes
+pub async fn PeripheralStream::send_frame(Self, Bytes) -> Unit
+pub impl @lan.FrameStream for PeripheralStream
+
+pub struct SystemBus {
+  stream : @raw_fd.RawFdStream
+  mut serial : Int32
+  signals : Array[Bytes]
+  write_lock : @async.Mutex
+}
+pub async fn SystemBus::call(Self, String, String, String, String, Bytes, String) -> Bytes
+pub fn SystemBus::close(Self) -> Unit
+pub async fn SystemBus::connect() -> Self
+pub async fn SystemBus::connect_session() -> Self
+pub async fn SystemBus::next_signal(Self) -> Bytes
+
+pub(all) enum Value {
+  ByteValue(Byte)
+  BoolValue(Bool)
+  NumberValue(UInt64)
+  StringValue(String)
+  ArrayValue(Array[Value])
+  StructValue(Array[Value])
+  VariantValue(String, Value)
+}
+
+// Type aliases
+
+// Traits

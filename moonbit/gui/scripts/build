@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+moonbit=$(nix build --no-link --print-out-paths "$HOME/dotfiles#nixosConfigurations.p14s.pkgs.moonbit-bin.latest")
+cd "$here"
+export OQS_MOONBIT_BIN="$moonbit/bin"
+export MOUI_SKIA_EXTRA_CC_FLAGS="-I$moonbit/include"
+nix-shell -p pkg-config wayland wayland-scanner wayland-protocols glib libx11 libxcursor libxi libxrandr libxkbcommon libxrender libxfixes fontconfig freetype harfbuzz vulkan-loader --run 'unset MOON_HOME; export MOUI_SKIA_STUB_MODE=build; export PATH="$OQS_MOONBIT_BIN:$PATH"; moon check --target native --dry-run desktop >/dev/null; python3 scripts/patch-moui.py; moon build --target native desktop'

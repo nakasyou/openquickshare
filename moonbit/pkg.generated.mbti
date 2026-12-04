@@ -1,0 +1,432 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "nakasyou/openquickshare"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn ble_advertisement(Bytes, Bytes, Bytes) -> Result[Bytes, String]
+
+pub fn ble_endpoint_id(Bytes) -> Bytes?
+
+pub fn ble_endpoint_info(Bytes) -> Bytes?
+
+pub fn ble_socket_ack(Int32) -> Result[Bytes, String]
+
+pub fn ble_socket_control_type(Bytes) -> Result[Int32, String]
+
+pub fn ble_socket_frame(Bytes) -> Result[Bytes, String]
+
+pub fn ble_socket_introduction() -> Bytes
+
+pub fn certificate_account(PublicCertificate) -> Result[Bytes, String]
+
+pub fn certificate_advertisement(PublicCertificate, Bytes) -> Result[Bytes, String]
+
+pub fn certificate_device_name(PublicCertificate) -> Result[Bytes, String]
+
+pub fn certificate_metadata(PublicCertificate) -> Result[Bytes, String]
+
+pub fn certificate_secret_matches(PublicCertificate, Bytes, Bytes) -> Bool
+
+pub fn certificate_secret_proof(PublicCertificate, Bytes) -> Result[Bytes, String]
+
+pub fn certificate_verify_signature(PublicCertificate, Bytes, Int32, Bytes, UInt64) -> Bool
+
+pub fn cloud_cancel_request(String) -> Bytes
+
+pub fn cloud_create_request(String, Bytes, Array[CloudAttachment]) -> Result[Bytes, String]
+
+pub fn cloud_decrypt_attachment(Bytes, Bytes, Bytes, Bytes, Int32) -> Result[Bytes, String]
+
+pub fn cloud_encrypt_attachment(Bytes, Bytes, Bytes, Bytes, Int32, Bytes, Bytes) -> Result[Bytes, String]
+
+pub fn cloud_find_request(String, String) -> Bytes
+
+pub fn cloud_key_from_link(String) -> Result[Bytes, String]
+
+pub fn cloud_metadata(String, UInt64, String) -> Bytes
+
+pub fn cloud_parse_downloads(Bytes, Int32, Bytes) -> Result[Array[CloudDownload]?, String]
+
+pub fn cloud_register_request(String, String, Bytes) -> Bytes
+
+pub fn cloud_sender_metadata(String) -> Bytes
+
+pub fn cloud_sharing_id(Bytes) -> Result[String, String]
+
+pub fn cloud_update_upload_request(String, String, String, UInt64) -> Bytes
+
+pub fn confirmation_pin(Bytes) -> Int32?
+
+pub fn connection_accept() -> Bytes
+
+pub fn connection_request(Bytes, Bytes, Bytes, Int32, Int32) -> Bytes
+
+pub fn connection_request_endpoint(Bytes) -> Result[Bytes, String]
+
+pub fn connection_request_id(Bytes) -> Result[Bytes, String]
+
+pub fn connection_request_mediums(Bytes) -> Array[Int32]
+
+pub fn connection_request_supports(Bytes, Int32) -> Bool
+
+pub fn connection_request_with_media(Bytes, Bytes, Bytes, Int32, Array[Int32]) -> Bytes
+
+pub fn connection_response_accepted(Bytes) -> Result[Bool, String]
+
+pub fn connection_response_safe_disconnect_version(Bytes) -> Result[UInt64?, String]
+
+pub fn directional_keys(Bytes, Bytes, Bytes) -> (Bytes, Bytes)
+
+pub fn generate_identity_credential(PublicCertificate, Bytes, Bytes, Bytes, Bytes, UInt64, UInt64) -> Result[GeneratedCredential, String]
+
+pub fn grpc_frame(Bytes) -> Result[Bytes, String]
+
+pub fn grpc_unframe(Bytes) -> Result[Bytes, String]
+
+pub fn keepalive_ack(Bytes) -> Result[Bytes?, String]
+
+pub fn lan_advertisement(Bytes, Bytes, Bytes) -> Result[LanAdvertisement, String]
+
+pub fn lan_endpoint_id(StringView) -> Result[Bytes, String]
+
+pub fn lan_endpoint_info(StringView) -> Result[Bytes, String]
+
+pub fn mdns_announcement(LanAdvertisement, String, Bytes, Int32, Int32) -> Result[Bytes, String]
+
+pub fn oauth_refresh_form(String, String, String) -> String
+
+pub fn offline_frame(Int32, Int32, Bytes) -> Bytes
+
+pub fn p256_generate() -> Result[Bytes, String]
+
+pub fn p256_public(Bytes) -> Result[Bytes, String]
+
+pub fn p256_shared(Bytes, Bytes) -> Result[Bytes, String]
+
+pub fn parse_account_info(Bytes) -> Result[(String, Array[UInt64]), String]
+
+pub fn parse_ble_socket_frame(Bytes) -> Result[Bytes, String]
+
+pub fn parse_credentials_page(Bytes) -> Result[(Array[SharedCertificate], String), String]
+
+pub fn parse_direct_upgrade_path(Bytes) -> Result[DirectUpgradePath, String]
+
+pub fn parse_offline_frame(Bytes) -> Result[(Int32, Bytes), String]
+
+pub fn parse_payload_control(Bytes) -> Result[(UInt64, Int32), String]
+
+pub fn parse_payload_frame(Bytes) -> Result[PayloadChunk, String]
+
+pub fn parse_public_certificate(Bytes) -> Result[PublicCertificate, String]
+
+pub fn parse_sharing_frame(Bytes) -> Result[(Int32, Bytes), String]
+
+pub fn parse_sharing_introduction(Bytes) -> Result[Array[ShareFile], String]
+
+pub fn parse_sharing_items(Bytes) -> Result[Array[ShareIncoming], String]
+
+pub fn parse_sharing_paired_key(Bytes) -> Result[(Bytes, Bytes, Bytes?), String]
+
+pub fn parse_sharing_paired_result(Bytes) -> Result[Int32, String]
+
+pub fn parse_sharing_paired_signatures(Bytes) -> Result[(Bytes, Bytes?, Bytes, Bytes?), String]
+
+pub fn parse_timeout_seconds(String) -> Result[Int32, String]
+
+pub fn parse_upgrade_event(Bytes) -> Result[UpgradeEvent, String]
+
+pub fn parse_upgrade_retry(Bytes) -> Result[(Bool, Bool), String]
+
+pub fn payload_failed_ack(UInt64) -> Bytes
+
+pub fn payload_frame(PayloadChunk) -> Result[Bytes, String]
+
+pub fn payload_packet_type(Bytes) -> Result[Int32, String]
+
+pub fn payload_received_ack(UInt64) -> Bytes
+
+pub fn publish_device_request(String, String, Array[IdentityCredential]) -> Result[Bytes, String]
+
+pub fn qr_advertisement_matches(Bytes, Bytes) -> Bool
+
+pub fn qr_verify_receiver(Bytes, Bytes, Bytes) -> Bool
+
+pub fn query_credentials_request(String) -> Bytes
+
+pub fn resolve_certificate_advertisement(PublicCertificate, Bytes) -> PublicCertificate?
+
+pub fn secure_decrypt(Bytes, Bytes) -> Result[Bytes, String]
+
+pub fn secure_encrypt(Bytes, Bytes, Bytes) -> Result[Bytes, String]
+
+pub fn sharing_introduction(Array[ShareFile]) -> Result[Bytes, String]
+
+pub fn sharing_paired_key(Bytes, Bytes, Bytes?) -> Bytes
+
+pub fn sharing_paired_result(Int32) -> Result[Bytes, String]
+
+pub fn sharing_response(Bool) -> Bytes
+
+pub fn sharing_response_accepted(Bytes) -> Result[Bool, String]
+
+pub fn ukey_auth_secret(Bytes, Bytes, Bytes) -> Result[Bytes, String]
+
+pub fn ukey_client_init(Bytes, Bytes) -> Result[(Bytes, Bytes), String]
+
+pub fn ukey_client_public_key(Bytes, Bytes) -> Result[Bytes, String]
+
+pub fn ukey_initiator_new() -> Result[UkeyInitiator, String]
+
+pub fn ukey_responder_new(Bytes) -> Result[UkeyResponder, String]
+
+pub fn ukey_server_init(Bytes, Bytes, Bytes) -> Result[(Bytes, Bytes), String]
+
+pub fn ukey_server_public_key(Bytes) -> Result[Bytes, String]
+
+pub fn upgrade_direct_request() -> Bytes
+
+pub fn upgrade_event_frame(Int32) -> Bytes
+
+pub fn upgrade_failure(Bytes) -> Result[Bytes, String]
+
+pub fn upgrade_introduction(Bytes, disable_encryption? : Bool) -> Bytes
+
+pub fn upgrade_lan_path(Array[UpgradeAddress]) -> Result[Bytes, String]
+
+pub fn upgrade_lan_request() -> Bytes
+
+pub fn upgrade_retry(Bool) -> Bytes
+
+pub fn validate_ble_introduction(Bytes) -> Bool
+
+pub fn verify_self_share(PublicCertificate, PublicCertificate, Bytes, Int32, Bytes, Bytes, UInt64) -> Bool
+
+pub let weave_max_message : Int32
+
+pub fn windows_oauth_client(Bytes) -> Result[WindowsClient, String]
+
+// Errors
+
+// Types and methods
+pub(all) struct CloudAttachment {
+  id : String
+  size : UInt64
+  mime : String
+  encrypted_metadata : Bytes
+}
+
+pub struct CloudDecryptor {
+  key : Bytes
+  prefix : Bytes
+  segment_size : Int32
+  mut index : UInt64
+  mut finished : Bool
+}
+pub fn CloudDecryptor::new(Bytes, Bytes, Bytes, Int32, Bytes) -> Result[Self, String]
+pub fn CloudDecryptor::segment(Self, Bytes, Bool) -> Result[Bytes, String]
+
+pub(all) struct CloudDownload {
+  id : String
+  name : String
+  url : String
+  size : UInt64
+}
+
+pub struct CloudEncryptor {
+  key : Bytes
+  salt : Bytes
+  prefix : Bytes
+  segment_size : Int32
+  mut index : UInt64
+  mut finished : Bool
+}
+pub fn CloudEncryptor::new(Bytes, Bytes, Bytes, Int32, Bytes, Bytes) -> Result[Self, String]
+pub fn CloudEncryptor::segment(Self, Bytes, Bool) -> Result[Bytes, String]
+
+pub struct DeviceChannel {
+  tx_key : Bytes
+  rx_key : Bytes
+  mut tx_sequence : Int32
+  mut rx_sequence : Int32
+}
+pub fn DeviceChannel::decode(Self, Bytes) -> Result[Bytes, String]
+pub fn DeviceChannel::encode(Self, Bytes, Bytes) -> Result[Bytes, String]
+pub fn DeviceChannel::new(Bytes, Bytes) -> Result[Self, String]
+
+pub struct DirectUpgradePath {
+  ssid : String
+  password : String
+  device_name : String
+  pin : String
+  gateway : String
+  port : Int32
+  frequency : Int32
+  introduction_ack : Bool
+  disable_encryption : Bool
+}
+pub fn DirectUpgradePath::connection_kind(Self) -> String
+pub fn DirectUpgradePath::disable_encryption(Self) -> Bool
+pub fn DirectUpgradePath::frequency(Self) -> Int32
+pub fn DirectUpgradePath::gateway(Self) -> String
+pub fn DirectUpgradePath::introduction_ack(Self) -> Bool
+pub fn DirectUpgradePath::password(Self) -> String
+pub fn DirectUpgradePath::port(Self) -> Int32
+pub fn DirectUpgradePath::ssid(Self) -> String
+
+pub(all) struct GeneratedCredential {
+  certificate : Bytes
+  private_key : Bytes
+  expires : UInt64
+}
+
+pub(all) struct IdentityCredential {
+  id : UInt64
+  certificate : Bytes
+  expires : UInt64
+}
+
+pub(all) struct LanAdvertisement {
+  label : String
+  endpoint_info : String
+}
+
+pub struct OAuthAttempt {
+  client_id : String
+  redirect_uri : String
+  state : String
+  verifier : String
+  scopes : Array[String]
+}
+pub fn OAuthAttempt::authorization_url(Self) -> String
+pub fn OAuthAttempt::create(String, String, Array[String]) -> Result[Self, String]
+pub fn OAuthAttempt::exchange_form(Self, String, String) -> String
+pub fn OAuthAttempt::validate_callback(Self, String) -> Result[String, String]
+
+pub(all) struct PayloadChunk {
+  id : UInt64
+  kind : Int32
+  total_size : UInt64
+  offset : UInt64
+  index : UInt64
+  last : Bool
+  data : Bytes
+}
+
+pub struct PrivateIdentity {
+  cert : PublicCertificate
+  private_scalar : Bytes
+}
+pub fn PrivateIdentity::certificate(Self) -> PublicCertificate
+pub fn PrivateIdentity::from_pkcs8(PublicCertificate, Bytes) -> Result[Self, String]
+pub fn PrivateIdentity::sign(Self, Bytes, Int32) -> Result[Bytes, String]
+
+pub(all) struct PublicCertificate {
+  secret_id : Bytes
+  authenticity_key : Bytes
+  public_key : Bytes
+  metadata_key : Bytes
+  encrypted_metadata : Bytes
+  metadata_tag : Bytes
+  start_seconds : UInt64
+  end_seconds : UInt64
+  self_share : Bool
+}
+
+pub struct QrIdentity {
+  private_key : Bytes
+  payload : Bytes
+}
+pub fn QrIdentity::from_private(Bytes) -> Result[Self, String]
+pub fn QrIdentity::generate() -> Result[Self, String]
+pub fn QrIdentity::link(Self) -> String
+pub fn QrIdentity::matches_advertisement(Self, Bytes) -> Bool
+pub fn QrIdentity::payload(Self) -> Bytes
+pub fn QrIdentity::sign_handshake(Self, Bytes) -> Result[Bytes, String]
+pub fn QrIdentity::verify_receiver(Self, Bytes, Bytes) -> Bool
+
+pub(all) struct ShareFile {
+  name : Bytes
+  size : UInt64
+  payload_id : UInt64
+  mime_type : Bytes
+}
+
+pub(all) struct ShareIncoming {
+  name : Bytes
+  size : UInt64
+  payload_id : UInt64
+  mime_type : Bytes
+  is_text : Bool
+}
+
+pub(all) struct SharedCertificate {
+  id : UInt64
+  data : Bytes
+  expires : UInt64
+}
+
+pub struct UkeyInitiator {
+  private_key : Bytes
+  init : Bytes
+  finish : Bytes
+  mut used : Bool
+}
+pub fn UkeyInitiator::finish_exchange(Self, Bytes) -> Result[(Bytes, Bytes, Bytes), String]
+pub fn UkeyInitiator::initial_message(Self) -> Bytes
+
+pub struct UkeyResponder {
+  private_key : Bytes
+  client_init : Bytes
+  server_init : Bytes
+  commitment : Bytes
+  mut used : Bool
+}
+pub fn UkeyResponder::finish_exchange(Self, Bytes) -> Result[(Bytes, Bytes), String]
+pub fn UkeyResponder::initial_message(Self) -> Bytes
+
+#derive(Eq, @debug.Debug)
+pub(all) struct UpgradeAddress {
+  ip : Bytes
+  port : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum UpgradeEvent {
+  PathAvailable(UpgradePath)
+  LastWrite
+  SafeToClose
+  Introduction(Bytes, Bool)
+  Failure
+  IntroductionAck
+  Other(Int32)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct UpgradePath {
+  addresses : Array[UpgradeAddress]
+  introduction_ack : Bool
+}
+
+pub struct Weave {
+  packet_size : Int32
+  mut tx_counter : Int32
+  mut rx_counter : Int32
+  mut receiving : Bool
+  mut failed : Bool
+  pending : Array[Byte]
+}
+pub fn Weave::consume(Self, Bytes) -> Result[Bytes?, String]
+pub fn Weave::fragment(Self, Bytes) -> Result[Array[Bytes], String]
+pub fn Weave::new(Int32) -> Result[Self, String]
+
+pub(all) struct WindowsClient {
+  id : String
+  secret : String
+}
+
+// Type aliases
+
+// Traits

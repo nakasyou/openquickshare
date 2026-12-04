@@ -1,0 +1,11 @@
+import {
+  "nakasyou/openquickshare_gui/app",
+  "wzzc-dev/moui/runtime",
+  "wzzc-dev/moui/apphost",
+  "wzzc-dev/moui/backend/linux" @linux_backend,
+  "wzzc-dev/moui_skia_renderer" @render_skia,
+}
+
+supported_targets = "native"
+
+pkgtype(kind: "executable")
